@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test du Modal Transaction avec Référence et Notes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test du Modal Transaction avec Référence et Notes</h1>
+    
+    <div class="test-section">
+        <h2>📋 Instructions de test</h2>
+        <p>Suivez ces étapes pour vérifier que les nouveaux champs fonctionnent correctement :</p>
+        
+        <h3>🟢 Test 1 : Ajout de nouvelle transaction</h3>
+        <ol>
+            <li>Allez dans l'onglet <strong>"Transactions"</strong></li>
+            <li>Cliquez sur <strong>"Nouvelle Transaction"</strong></li>
+            <li>Vérifiez que les nouveaux champs sont présents :
+                <ul>
+                    <li>✅ Champ <strong>"Référence"</strong> (texte simple)</li>
+                    <li>✅ Champ <strong>"Notes"</strong> (zone de texte)</li>
+                </ul>
+            </li>
+            <li>Remplissez <strong>tous les champs obligatoires</strong> :
+                <ul>
+                    <li>Type : Recette ou Dépense</li>
+                    <li>Compte : Sélectionnez un compte</li>
+                    <li>Description : "Test transaction avec référence"</li>
+                    <li>Montant : 100.50</li>
+                    <li>Date : Aujourd'hui</li>
+                </ul>
+            </li>
+            <li>Remplissez <strong>les nouveaux champs</strong> :
+                <ul>
+                    <li>Référence : "TEST-REF-001"</li>
+                    <li>Notes : "Test des nouveaux champs dans le modal"</li>
+                </ul>
+            </li>
+            <li>Cliquez sur <strong>"Valider et fermer"</strong></li>
+            <li>✅ <strong>Vérifiez</strong> que la transaction apparaît dans la liste</li>
+        </ol>
+        
+        <h3>🟡 Test 2 : Modification de transaction</h3>
+        <ol>
+            <li>Dans la liste des transactions, trouvez la transaction créée au Test 1</li>
+            <li>Cliquez sur l'<strong>icône "Modifier"</strong> (crayon)</li>
+            <li>✅ <strong>Vérifiez</strong> que le modal s'ouvre avec :
+                <ul>
+                    <li>Titre : "Modifier la Transaction"</li>
+                    <li>Tous les champs remplis avec les bonnes valeurs</li>
+                    <li><strong>Référence : "TEST-REF-001"</strong></li>
+                    <li><strong>Notes : "Test des nouveaux champs dans le modal"</strong></li>
+                </ul>
+            </li>
+            <li>Modifiez les nouveaux champs :
+                <ul>
+                    <li>Référence : "TEST-REF-001-MODIFIEE"</li>
+                    <li>Notes : "Notes modifiées lors du test"</li>
+                </ul>
+            </li>
+            <li>Cliquez sur <strong>"Enregistrer les modifications"</strong></li>
+            <li>✅ <strong>Vérifiez</strong> que les modifications sont sauvegardées</li>
+        </ol>
+        
+        <h3>🔵 Test 3 : Champs optionnels</h3>
+        <ol>
+            <li>Créez une nouvelle transaction <strong>sans</strong> référence ni notes</li>
+            <li>✅ <strong>Vérifiez</strong> que la transaction se sauvegarde correctement</li>
+            <li>Modifiez cette transaction pour <strong>ajouter</strong> une référence et des notes</li>
+            <li>✅ <strong>Vérifiez</strong> que l'ajout fonctionne</li>
+        </ol>
+        
+        <h3>🟣 Test 4 : Recherche par référence</h3>
+        <ol>
+            <li>Dans la liste des transactions, utilisez le champ de recherche</li>
+            <li>Tapez "TEST-REF" ou une partie de votre référence</li>
+            <li>✅ <strong>Vérifiez</strong> que les transactions avec cette référence apparaissent</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔧 Structure des nouveaux champs</h2>
+        
+        <h3>HTML ajouté dans index.php :</h3>
+        <pre><code>&lt;!-- Champ Référence --&gt;
+&lt;div&gt;
+    &lt;label class="block text-sm font-medium text-gray-700"&gt;Référence&lt;/label&gt;
+    &lt;input type="text" id="transaction-reference" 
+           class="mt-1 block w-full border rounded-lg px-3 py-2" 
+           placeholder="N° facture, N° reçu..."&gt;
+&lt;/div&gt;
+
+&lt;!-- Champ Notes --&gt;
+&lt;div class="mt-4"&gt;
+    &lt;label class="block text-sm font-medium text-gray-700"&gt;Notes&lt;/label&gt;
+    &lt;textarea id="transaction-notes" rows="3" 
+              class="mt-1 block w-full border rounded-lg px-3 py-2" 
+              placeholder="Notes additionnelles..."&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></pre>
+        
+        <h3>JavaScript modifié dans main.js :</h3>
+        <pre><code>// Dans saveTransaction() - Ajout à formData :
+reference: document.getElementById('transaction-reference').value || null,
+notes: document.getElementById('transaction-notes').value || null
+
+// Dans editTransaction() - Ajout du chargement :
+document.getElementById('transaction-reference').value = transaction.reference || '';
+document.getElementById('transaction-notes').value = transaction.notes || '';</code></pre>
+    </div>
+    
+    <div class="test-section">
+        <h2>✅ Checklist de validation</h2>
+        <p>Cochez les éléments suivants après vos tests :</p>
+        
+        <input type="checkbox"> <strong>Champ Référence visible</strong> dans le modal d'ajout<br>
+        <input type="checkbox"> <strong>Champ Notes visible</strong> dans le modal d'ajout<br>
+        <input type="checkbox"> <strong>Ajout de transaction</strong> avec référence et notes fonctionne<br>
+        <input type="checkbox"> <strong>Modification de transaction</strong> charge les champs référence et notes<br>
+        <input type="checkbox"> <strong>Sauvegarde des modifications</strong> de référence et notes fonctionne<br>
+        <input type="checkbox"> <strong>Champs optionnels</strong> : transaction sans référence/notes fonctionne<br>
+        <input type="checkbox"> <strong>Recherche par référence</strong> fonctionne<br>
+        <input type="checkbox"> <strong>Pas de conflit</strong> avec les autres modals (caisse, virement)<br>
+    </div>
+    
+    <div class="test-section">
+        <h2>🐛 Problèmes potentiels et solutions</h2>
+        
+        <h3>❌ Les champs n'apparaissent pas :</h3>
+        <ul>
+            <li>Vérifiez que le cache du navigateur est vidé (Ctrl+F5)</li>
+            <li>Vérifiez que le fichier index.php a été modifié correctement</li>
+        </ul>
+        
+        <h3>❌ Les champs ne se sauvegardent pas :</h3>
+        <ul>
+            <li>Vérifiez que le fichier js/main.js a été modifié</li>
+            <li>Ouvrez la console du navigateur (F12) pour voir les erreurs</li>
+        </ul>
+        
+        <h3>❌ Les champs ne se chargent pas en modification :</h3>
+        <ul>
+            <li>Vérifiez les corrections backend précédentes dans classes/Transaction.php</li>
+            <li>Vérifiez que la colonne 'reference' existe en base de données</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>🎉 Confirmation finale</h2>
+        <p class="success">Si tous les tests passent, le modal de transaction dispose maintenant de :</p>
+        <ul>
+            <li>✅ <strong>Champ Référence</strong> fonctionnel (ajout, modification, recherche)</li>
+            <li>✅ <strong>Champ Notes</strong> fonctionnel (ajout, modification)</li>
+            <li>✅ <strong>Compatibilité complète</strong> avec l'existant</li>
+            <li>✅ <strong>Workflow complet</strong> : Interface → JavaScript → API → Base de données</li>
+        </ul>
+        
+        <p class="info"><strong>Le problème initial est entièrement résolu !</strong></p>
+    </div>
+</body>
+</html>
