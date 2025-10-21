@@ -107,7 +107,7 @@ CREATE TABLE tiers (
     remarques TEXT,
     mots_cles TEXT,
     solvabilite VARCHAR(50),
-    commercial_id VARCHAR,
+    commercial_id VARCHAR
 );
 
 -- Table des transactions

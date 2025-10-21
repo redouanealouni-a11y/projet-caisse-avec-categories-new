@@ -1,0 +1,13 @@
+# Local configuration
+config/config_local.php
+
+# Log files
+*.log
+logs/
+
+# Vendor directories
+vendor/
+
+# OS generated files
+.DS_Store
+Thumbs.db
